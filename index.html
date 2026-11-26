@@ -275,6 +275,7 @@ dialog#versior-chat[open] { display: flex; flex-direction: column; gap: 0; }
         "https://www.facebook.com/profile.php?id=100063756552648",
         "https://www.instagram.com/versiorimports/",
         "https://www.tiktok.com/@versiorimports",
+        "https://www.youtube.com/@versiorimports",
         "https://www.linkedin.com/company/versior-imports/",
         "https://maps.app.goo.gl/UcRxmVZbiHxDkvoH8"
       ],
@@ -549,6 +550,11 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 #marcas .logo-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 #marcas .logo-track{display:flex;width:max-content;gap:0;animation:versior-brands-continuous var(--brands-duration,32s) linear infinite!important;animation-play-state:running!important;will-change:transform}
 #marcas .logo-track>.logo-set{display:flex!important;flex-shrink:0}
+#marcas .logo-ecuaamerican {
+  width: clamp(215px, 40vw, 275px);
+  object-fit: cover;
+  object-position: center 46%;
+}
 #marcas[data-brands-playing=false] .logo-track{animation-play-state:paused!important}
 #marcas .brand-motion-toggle{position:absolute;bottom:14px;right:var(--gutter);width:42px;height:42px;min-height:42px;display:grid;place-items:center;border:1px solid rgb(6 85 129/.25);border-radius:50%;background:#FDFDFD;color:#065581;font:700 16px/1 Arial,sans-serif}
 #marcas .brand-motion-toggle[hidden]{display:none}
@@ -674,6 +680,15 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 .social-card--instagram { --network-bg: linear-gradient(40deg, #ffbe45 5%, #f56040 28%, #ff0069 52%, #883ccd 83%); }
 .social-card--tiktok { --network-bg: #000; }
 .social-card--tiktok .network-icon { filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55); }
+.social-card--youtube { --network-bg: #ff0033; }
+#redes .social-card--youtube .social-card-arrow {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+}
 .social-card--facebook { --network-bg: #0866ff; }
 .social-card--linkedin { --network-bg: #0a66c2; }
 .social-card--threads { --network-bg: #000; }
@@ -874,7 +889,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
       </details>
     </div>
   </section>
-  <section class="trust" id="marcas" aria-labelledby="trust-title"><div class="trust-heading section-pad"><p class="eyebrow reveal">Relaciones que nos inspiran a seguir</p><h2 id="trust-title" class="reveal">CONFIANZA CONSTRUIDA.<br><span>EQUIPO POR EQUIPO.</span></h2></div><div class="logo-marquee"><div class="logo-track"><div class="logo-set"><img src="assets/brands/ocularis.jpg" alt="Ocularis" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="Club de Leones" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="Óptica Novovisión" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="Biodimed" width="200" height="150" loading="lazy"><img src="assets/brands/ecuaamerican.jpg" alt="Ecuaamerican" width="250" height="110" loading="lazy"></div><div class="logo-set" aria-hidden="true"><img src="assets/brands/ocularis.jpg" alt="" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="" width="200" height="150" loading="lazy"><img src="assets/brands/ecuaamerican.jpg" alt="" width="250" height="110" loading="lazy"></div></div></div><button type="button" class="brand-motion-toggle" data-brands-toggle hidden aria-pressed="false" aria-label="Pausar desplazamiento de marcas">Ⅱ</button></section>
+  <section class="trust" id="marcas" aria-labelledby="trust-title"><div class="trust-heading section-pad"><p class="eyebrow reveal">Relaciones que nos inspiran a seguir</p><h2 id="trust-title" class="reveal">CONFIANZA CONSTRUIDA.<br><span>EQUIPO POR EQUIPO.</span></h2></div><div class="logo-marquee"><div class="logo-track"><div class="logo-set"><img src="assets/brands/ocularis.jpg" alt="Ocularis" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="Club de Leones" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="Óptica Novovisión" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="Biodimed" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="Ecuaamerican" width="250" height="110" loading="lazy"></div><div class="logo-set" aria-hidden="true"><img src="assets/brands/ocularis.jpg" alt="" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="" width="250" height="110" loading="lazy"></div></div></div><button type="button" class="brand-motion-toggle" data-brands-toggle hidden aria-pressed="false" aria-label="Pausar desplazamiento de marcas">Ⅱ</button></section>
   <section class="social-showcase tone-blue section-pad" id="redes" aria-labelledby="social-title">
     <div class="chapter-label reveal"><span>05 / La conversación continúa</span><span>Comunidad VERSIOR</span></div>
     <div class="social-heading reveal"><h2 id="social-title">SÍGUENOS EN<br><span>REDES SOCIALES.</span></h2><p>Conoce nuestros equipos, novedades y el trabajo de las personas que están detrás de VERSIOR.</p></div>
@@ -896,6 +911,15 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
         <h3>TikTok</h3>
         <p>@versiorimports</p>
         <span class="social-card-action">Visitar perfil</span>
+      </a>
+      <a class="social-card social-card--youtube reveal" href="https://www.youtube.com/@versiorimports" target="_blank" rel="noopener" aria-label="Abrir el canal de YouTube de VERSIOR en una pestaña nueva">
+        <div class="social-card-top">
+          <span class="social-card-icon"><svg class="network-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 32 32 0 0 0 0 12a32 32 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A32 32 0 0 0 24 12a32 32 0 0 0-.5-5.8ZM9.6 15.6l6.3-3.6-6.3-3.6Z"/></svg></span>
+          <svg class="social-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="m4 20 16-16M4 4h16v16"/></svg>
+        </div>
+        <h3>YouTube</h3>
+        <p>@versiorimports</p>
+        <span class="social-card-action">Ver canal</span>
       </a>
       <a class="social-card social-card--facebook reveal" href="https://www.facebook.com/profile.php?id=100063756552648" target="_blank" rel="noopener" aria-label="Abrir Facebook de VERSIOR en una pestaña nueva">
         <div class="social-card-top">
