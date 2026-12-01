@@ -394,6 +394,7 @@ function addPointerTilt(hitArea, styleTarget, xProperty, yProperty, range) {
 }
 
 addPointerTilt(hero, heroDevices, '--tilt-x', '--tilt-y', 13);
+addPointerTilt(document.querySelector('.purpose-layout'), document.querySelector('.purpose-number'), '--tilt-x', '--tilt-y', 18);
 productButtons.forEach(button => {
   const image = button.querySelector('.equipment-image');
   addPointerTilt(image, image, '--device-x', '--device-y', 22);
