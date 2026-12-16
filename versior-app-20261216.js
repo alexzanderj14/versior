@@ -4,6 +4,8 @@ document.documentElement.classList.add('js');
 // Automatic by default. Device accessibility settings select a gentle variant,
 // never an activation prompt or a previously saved paused preference.
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+var PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>';
+var PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 function setAutomaticMotionMode() {
   document.documentElement.classList.toggle('motion-on', !motion.matches);
   document.documentElement.classList.toggle('motion-gentle', motion.matches);
@@ -39,7 +41,7 @@ let supportIndex = 0, supportInView = false, supportHovered = false, supportFocu
 let supportPaused = false, supportTimer;
 function scheduleSupport() {
   clearTimeout(supportTimer);
-  if (supportInView && !supportPaused && !supportFocused && !document.hidden && !document.body.classList.contains('chat-open'))
+  if (supportInView && !supportPaused && !supportFocused && !supportHovered && !document.hidden && !document.body.classList.contains('chat-open'))
     supportTimer = setTimeout(() => selectSupport((supportIndex + 1) % supportTabs.length), 6500);
 }
 function selectSupport(index, announce = false) {
@@ -66,7 +68,7 @@ supportTabs.forEach((tab, i) => {
 });
 function updateSupportToggle() {
   supportToggle.hidden = false;
-  supportToggle.textContent = supportPaused ? '▶ Reproducir presentación' : 'Ⅱ Pausar presentación';
+  supportToggle.innerHTML = (supportPaused ? PLAY_ICON + ' Reproducir presentación' : PAUSE_ICON + ' Pausar presentación');
   supportToggle.setAttribute('aria-label', supportPaused ? 'Reproducir la presentación de nuestro equipo' : 'Pausar la presentación de nuestro equipo');
   scheduleSupport();
 }
@@ -87,6 +89,22 @@ motion.addEventListener('change', updateSupportToggle);
 
 const rail=document.querySelector('.equipment-rail'),railButtons=[...document.querySelectorAll('[data-rail]')];
 railButtons.forEach(button=>button.addEventListener('click',()=>{const step=rail.querySelector('.equipment-item').getBoundingClientRect().width+parseFloat(getComputedStyle(rail).gap);rail.scrollBy({left:step*Number(button.dataset.rail),behavior:motion.matches?'auto':'smooth'});}));
+const catalogFilters=[...document.querySelectorAll('[data-catalog-filter]')];
+catalogFilters.forEach(button=>button.addEventListener('click',()=>{
+  const group=button.dataset.catalogFilter;
+  catalogFilters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  rail.querySelectorAll('.equipment-item').forEach(item=>{item.hidden=group!=='todos'&&item.dataset.group!==group;});
+  rail.scrollLeft=0;railState();
+}));
+rail.querySelectorAll('.equipment-item').forEach(item=>{
+  const name=item.querySelector('h3')?.textContent.trim(),type=item.querySelector('.equipment-name p')?.textContent.trim();
+  if(!name||!type)return;
+  const quote=document.createElement('a');quote.className='equipment-quote';quote.target='_blank';quote.rel='noopener';
+  quote.href='https://wa.me/593963223843?text='+encodeURIComponent('Hola VERSIOR, me gustaría cotizar '+type.toLowerCase()+' ('+name+'). ¿Me pueden ayudar con disponibilidad y condiciones?');
+  quote.setAttribute('aria-label','Cotizar '+name+' por WhatsApp');
+  quote.innerHTML='Cotizar <span aria-hidden="true">↗</span>';
+  item.append(quote);
+});
 function railState(){railButtons[0].disabled=rail.scrollLeft<8;railButtons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;}
 rail.addEventListener('scroll',railState,{passive:true});addEventListener('resize',railState);railState();
 
@@ -278,7 +296,7 @@ const heroSlides = productButtons.map((button, index) => {
 
 let heroIndex = 0;
 let heroInView = false;
-let heroPlaying = true;
+let heroPlaying = !motion.matches;
 let heroTimer;
 const slideDuration = 6200;
 
@@ -441,8 +459,17 @@ dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open
 document.querySelector('#contact-form').addEventListener('submit',e=>{
   e.preventDefault();const input=document.querySelector('#client-name'),name=input.value.trim();
   if(!name){input.setCustomValidity('Escribe tu nombre para continuar.');input.reportValidity();return;}
-  const interest=document.querySelector('#client-interest').value,numbers={'diseñar o remodelar mi óptica':'593990331482','capacitación para mi equipo':'593958951408','soporte posventa':'593987654320'};
-  window.open(`https://wa.me/${numbers[interest]||'593963223843'}?text=${encodeURIComponent(`Hola VERSIOR, soy ${name}. Me gustaría conocer más sobre ${interest}.`)}`,'_blank','noopener,noreferrer');
+  const interest=document.querySelector('#client-interest').value,routes={
+    'un equipo para mi práctica':['593963223843','Quiero cotizar un equipo para mi práctica.'],
+    'diseñar o remodelar mi óptica':['593990331482','Me gustaría diseñar o remodelar mi óptica.'],
+    'capacitación para mi equipo':['593958951408','Me interesa una capacitación para mi equipo.'],
+    'soporte posventa':['593987654320','Necesito soporte posventa para mi equipo.']};
+  const [number,message]=routes[interest]||routes['un equipo para mi práctica'];
+  const url=`https://wa.me/${number}?text=${encodeURIComponent(`Hola VERSIOR, soy ${name}. ${message}`)}`;
+  window.open(url,'_blank','noopener,noreferrer');
+  const status=document.querySelector('#form-status');
+  if(status){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Abrir WhatsApp';
+    status.replaceChildren('Abrimos WhatsApp en otra pestaña. ¿No se abrió? ',link);status.hidden=false;}
 });
 document.querySelector('#client-name').addEventListener('input',e=>e.target.setCustomValidity(''));
 document.querySelector('#year').textContent=new Date().getFullYear();
@@ -826,7 +853,7 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
   }else states.forEach(state=>{state.visible=true;arm(state);});
   pauseButton?.addEventListener('click',()=>{
     paused=!paused;clearSchedule();
-    pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.setAttribute('aria-label',paused?'Reanudar efectos del catálogo':'Pausar efectos del catálogo');pauseButton.textContent=paused?'▶':'Ⅱ';
+    pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.setAttribute('aria-label',paused?'Reanudar efectos del catálogo':'Pausar efectos del catálogo');pauseButton.innerHTML=paused?PLAY_ICON:PAUSE_ICON;
     states.filter(state=>state.visible).forEach(arm);
   });
   document.addEventListener('visibilitychange',()=>{clearSchedule();states.filter(state=>state.visible).forEach(arm);});
@@ -1020,4 +1047,61 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
   });
   detail.addEventListener('close', () => { if (zoom.open) zoom.close(); });
   window.addEventListener('resize', () => { if (zoom.open) render(); });
+})();
+
+// ---- versior-testimonials ----
+// The RK-600 builds itself as the visitor scrolls; the testimonial videos follow.
+(() => {
+  'use strict';
+  const section=document.querySelector('#testimonios');
+  const items=[...(section?.querySelectorAll('.testimonial')||[])];
+  if(!section||!items.length)return;
+  section.hidden=false;
+  const play='<i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>';
+  items.forEach(item=>{
+    const label=item.querySelector('b')?.textContent.trim()||'Testimonio';
+    const media=document.createElement('div');media.className='testimonial-media';
+    if(item.dataset.mp4){
+      const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='none';
+      video.src=item.dataset.mp4;if(item.dataset.poster)video.poster=item.dataset.poster;video.setAttribute('aria-label','Video: '+label);
+      media.append(video);
+    }else if(/^[\w-]{11}$/.test(item.dataset.youtube||'')){
+      const id=item.dataset.youtube,button=document.createElement('button');
+      button.type='button';button.className='testimonial-play';button.setAttribute('aria-label','Ver el testimonio de '+label);
+      button.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy">'+play;
+      // Click-to-load: YouTube's player and cookies only load when the visitor asks for the video.
+      button.addEventListener('click',()=>{
+        const frame=document.createElement('iframe');
+        frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+        frame.title='Testimonio de '+label;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+        button.replaceWith(frame);frame.focus();
+      });
+      media.append(button);
+    }else return;
+    item.prepend(media);
+  });
+  const track=section.querySelector('.testimonials-scroll'),machine=section.querySelector('.testimonials-machine');
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  let controller=null,frame=0,inView=false;
+  function progress(){
+    if(preference.matches)return 1;
+    const box=track.getBoundingClientRect(),run=box.height-innerHeight;
+    // Finish building at 80% of the pinned run so the finished machine holds for a moment.
+    return run>0?Math.max(0,Math.min(1,-box.top/(run*.8))):1;
+  }
+  function paint(){
+    frame=0;const value=progress();
+    if(controller&&controller.isReady?.())controller.render(0,value*.82);
+    section.classList.toggle('is-built',value>=.999);
+  }
+  function request(){if(!frame)frame=requestAnimationFrame(paint);}
+  try{controller=window.createVersiorNetworkFormation(machine,{product:'rk-600',wordColor:'#FDFDFD',onReady:request});}
+  catch(error){controller=null;}
+  if(typeof IntersectionObserver==='function'){
+    new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;controller?.setMode?.(inView);if(inView)request();},{rootMargin:'200px 0px'}).observe(section);
+  }else{inView=true;controller?.setMode?.(true);}
+  addEventListener('scroll',()=>{if(inView)request();},{passive:true});
+  addEventListener('resize',request,{passive:true});
+  preference.addEventListener?.('change',request);
+  request();
 })();

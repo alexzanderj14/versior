@@ -713,15 +713,75 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 .js .purpose-number.reveal{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .motion-on .purpose-number.reveal:not(.is-visible){transform:rotateY(-60deg) rotateX(18deg) translateZ(-120px)}
 </style>
+<style id="versior-refinements-20261216">
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:30px}
+.hero-actions .round-link,.hero .hero-actions .round-link{margin-top:0;font-size:13px}
+.hero-cta{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;border-radius:999px;background:#1FB4FA;color:#002a44;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgb(0 0 0 / .22);transition:background .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1)}
+.hero-cta:hover{background:#FDFDFD;transform:translateY(-2px)}
+.hero-cta:focus-visible,.catalog-filters button:focus-visible,.equipment-quote:focus-visible,.testimonial-play:focus-visible{outline:3px solid #1FB4FA;outline-offset:3px}
+.catalog-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.catalog-filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgb(253 253 253 / .4);background:transparent;color:#FDFDFD;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s ease,color .2s ease}
+.catalog-filters button:hover{background:rgb(253 253 253 / .12)}
+.catalog-filters button[aria-pressed="true"]{background:#FDFDFD;border-color:#FDFDFD;color:#065581}
+.catalog-filters small{font-size:13px;font-weight:400;margin-left:6px;opacity:.85}
+.equipment-item[hidden]{display:none}
+.equipment-quote{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:14px;font-weight:700;color:#FDFDFD;border-bottom:1px solid rgb(253 253 253 / .5)}
+.equipment-quote:hover{color:#1FB4FA}
+.equipment-action{font-size:13px}
+.product-category,#equipos .product-category{font-size:12px}
+.trust .eyebrow,.social-share .eyebrow,.footer-privacy a,.footer-privacy button,.floating-contact span,.header-cta{font-size:13px}
+.rail-controls svg,[data-support-toggle] svg{display:block;width:16px;height:16px}
+[data-support-toggle]{display:inline-flex;align-items:center;gap:10px}
+[data-catalog-motion]{display:inline-grid;place-items:center}
+.consent-actions button:last-child{color:var(--blue);background:var(--paper)}
+.chat-shortcuts{flex-wrap:wrap;overflow:visible}
+.chat-shortcuts button{min-height:44px}
+.logo-set img{mix-blend-mode:multiply}
+.form-status{margin-top:12px;font-size:14px}
+.form-status a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:900px){button.chat-launcher{width:auto;border-radius:999px;padding:0 20px 0 14px;display:flex;align-items:center;gap:10px}button.chat-launcher>span{display:inline;font-size:14px;font-weight:700;white-space:nowrap}button.chat-launcher svg{width:26px;height:26px;flex:none}}
+@media (max-width:767px){.hero-bottom-center{display:block}.hero-bottom>span:first-child{display:none}.hero-cta{font-size:14px}.eyebrow,.tiny-label,.chapter-label span,.support-tabs span,.swipe-hint,.support-controls p,.support-controls button,.experience .round-link,.hero-bottom span,.scroll-indicator,.catalog-download small,.contact footer,.contact footer a,.contact footer span{font-size:12px!important}}
+.testimonials{position:relative;background:#065581;color:#FDFDFD}
+.testimonials-scroll{height:240svh}
+.testimonials-stage{position:sticky;top:var(--header);height:calc(100svh - var(--header));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:40px;padding:0 var(--gutter);overflow:hidden}
+.testimonials-copy h2{font-family:Barlow,sans-serif;font-weight:800;font-size:clamp(40px,5.4vw,84px);line-height:.95;letter-spacing:-.02em;margin:0 0 24px}
+.testimonials-copy h2 span{color:#1FB4FA}
+.testimonials-copy p{max-width:40ch;font-size:17px;line-height:1.6;color:rgb(253 253 253 / .86)}
+.testimonials-hint{margin-top:28px;font-size:13px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:opacity .4s ease}
+.testimonials.is-built .testimonials-hint{opacity:0}
+.testimonials-machine{position:relative;height:min(78%,640px)}
+#testimonios .story-visual{position:absolute;inset:0;width:100%;height:100%;perspective:none}
+#testimonios .formation-canvas{display:block!important;position:absolute;inset:0;width:100%;height:100%;opacity:1;visibility:visible}
+#testimonios .story-devices{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s ease}
+#testimonios .story-devices img{max-width:84%;max-height:85%;width:auto;height:auto;filter:drop-shadow(0 9px 16px rgb(0 0 0 / .2))}
+#testimonios .has-formation .story-devices,#testimonios .story-beat{opacity:0}
+.testimonials-videos{padding:20px var(--gutter) 100px}
+.testimonial-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;align-items:start}
+.testimonial{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.testimonials.is-built .testimonial,.motion-gentle .testimonial{opacity:1;transform:none}
+.testimonial:nth-child(2){transition-delay:.12s}.testimonial:nth-child(3){transition-delay:.24s}
+.testimonial-media{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#043c5c;box-shadow:0 14px 30px rgb(0 0 0 / .28)}
+.testimonial[data-vertical] .testimonial-media{aspect-ratio:9/16}
+.testimonial-media iframe,.testimonial-media video,.testimonial-play img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.testimonial-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.testimonial-play i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:#FDFDFD;color:#065581;display:grid;place-items:center;box-shadow:0 8px 22px rgb(0 0 0 / .3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.testimonial-play:hover i{transform:scale(1.08)}
+.testimonial-play svg{width:26px;height:26px;margin-left:4px}
+.testimonial b{display:block;margin-top:16px;font-size:17px}
+.testimonial span{display:block;font-size:14px;color:rgb(253 253 253 / .8)}
+@media (max-width:767px){.testimonials-scroll{height:220svh}.testimonials-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:8px;padding-top:28px}.testimonials-copy p{font-size:15px}.testimonials-hint{display:none}.testimonials-machine{height:100%;max-height:none}}
+.motion-gentle .testimonials-scroll{height:auto}.motion-gentle .testimonials-stage{position:relative;top:auto;height:auto;min-height:70svh;padding-block:70px}
+.motion-gentle .testimonials-machine{height:52svh}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Ir al contenido</a>
 <header class="site-header">
   <a class="brand" href="#inicio" aria-label="VERSIOR, inicio"><img src="assets/brand/versior-logo.webp" width="640" height="360" alt="VERSIOR IMPORT’S"></a><span class="proposal-tag">Salud visual · Ecuador</span>
-  <nav class="desktop-nav" aria-label="Navegación principal"><a href="#equipos">Equipos</a><a href="#servicios">Personas</a><a href="#experiencia">Experiencia</a><a href="#proposito">Propósito</a><a href="#redes">Redes sociales</a></nav>
-  <a class="header-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  <nav class="desktop-nav" aria-label="Navegación principal"><a href="#equipos">Equipos</a><a href="#servicios">Personas</a><a href="#experiencia">Diseño de ópticas</a><a href="#proposito">Propósito</a><a href="#redes">Redes sociales</a></nav>
+  <a class="header-cta" href="https://wa.me/593963223843?text=Hola%20VERSIOR%2C%20me%20gustar%C3%ADa%20cotizar%20un%20equipo%20para%20mi%20pr%C3%A1ctica." target="_blank" rel="noopener">Hablemos <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
 </header>
-<nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden><a href="#equipos">01 / Equipos</a><a href="#servicios">02 / Personas</a><a href="#experiencia">03 / Experiencia</a><a href="#proposito">04 / Propósito</a><a href="#redes">05 / Redes sociales</a><a href="#contacto">06 / Hablemos ↗</a></nav>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden><a href="#equipos">01 / Equipos</a><a href="#servicios">02 / Personas</a><a href="#experiencia">03 / Diseño de ópticas</a><a href="#proposito">04 / Propósito</a><a href="#redes">05 / Redes sociales</a><a href="#contacto">06 / Hablemos ↗</a></nav>
 <main id="main">
   <section class="hero tone-blue" id="inicio" aria-labelledby="hero-title">
     <div class="hero-backdrops" aria-hidden="true">
@@ -734,7 +794,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
       <p class="eyebrow hero-enter">Tecnología optométrica y oftalmológica</p>
       <h1 id="hero-title" class="hero-enter">UNA VISIÓN<br><span>QUE AVANZA.</span></h1>
       <p class="hero-description hero-enter">Equipos, diseño de ópticas y respaldo profesional.<br>Tu visión, acompañada en cada paso.</p>
-      <a class="round-link hero-enter" href="#equipos"><span class="round-arrow" aria-hidden="true">↓</span> Descubre los equipos</a>
+      <div class="hero-actions hero-enter"><a class="hero-cta" href="https://wa.me/593963223843?text=Hola%20VERSIOR%2C%20me%20gustar%C3%ADa%20cotizar%20un%20equipo%20para%20mi%20pr%C3%A1ctica." target="_blank" rel="noopener">Cotizar por WhatsApp <span aria-hidden="true">↗</span></a><a class="round-link" href="#equipos"><span class="round-arrow" aria-hidden="true">↓</span> Descubre los equipos</a></div>
     </div>
     <div class="hero-product" role="region" aria-roledescription="carrusel" aria-label="Equipos destacados">
       <div class="product-scene">
@@ -746,7 +806,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
       <div class="hero-carousel-bar">
         <div class="hero-model">
           <span class="model-cross" aria-hidden="true">+</span>
-          <div><b id="hero-model-name">RK–600</b><span id="hero-model-type">Autorrefractómetro y queratómetro</span></div>
+          <div><b id="hero-model-name">RK-600</b><span id="hero-model-type">Autorrefractómetro y queratómetro</span></div>
         </div>
         <div class="hero-carousel-controls" hidden>
           <button type="button" data-hero-step="-1" aria-label="Equipo anterior">
@@ -770,16 +830,17 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
     <h2 id="opening-title" class="statement reveal">Tú tienes la visión.<br>Nosotros, <em>el respaldo.</em></h2>
     <div class="opening-bottom reveal"><p>Acercamos tecnología, conocimiento y acompañamiento a quienes cuidan la visión de las personas.</p></div>
   </section>
-  <section class="equipment section-pad" id="equipos" aria-labelledby="equipment-title"><div class="chapter-label reveal"><span>01 / Tecnología para avanzar</span><span>Elige tu siguiente paso</span></div><div class="section-heading reveal"><h2 id="equipment-title">TU PRÓXIMO<br><span>GRAN EQUIPO.</span><span class="catalog-invite">¡Elígelo!</span></h2><div><p>De la refracción al diagnóstico.<br>Explora las soluciones para tu práctica.</p><a class="catalog-download" href="catalogo-versior-2026-20261120.pdf" download="Catalogo_VERSIOR_2026.pdf">Descargar catálogo PDF <span aria-hidden="true">↓</span></a><div class="rail-controls"><button data-rail="-1" aria-label="Ver equipos anteriores">←</button><button data-rail="1" aria-label="Ver siguientes equipos">→</button><button type="button" data-catalog-motion aria-label="Pausar efectos del catálogo" aria-pressed="false">Ⅱ</button></div></div></div>
+  <section class="equipment section-pad" id="equipos" aria-labelledby="equipment-title"><div class="chapter-label reveal"><span>01 / Tecnología para avanzar</span><span>Elige tu siguiente paso</span></div><div class="section-heading reveal"><h2 id="equipment-title">TU PRÓXIMO<br><span>GRAN EQUIPO.</span><span class="catalog-invite">¡Elígelo!</span></h2><div><p>De la refracción al diagnóstico.<br>Explora las soluciones para tu práctica.</p><a class="catalog-download" href="catalogo-versior-2026-20261120.pdf" download="Catalogo_VERSIOR_2026.pdf">Descargar catálogo <small>(PDF · 7 MB)</small> <span aria-hidden="true">↓</span></a><div class="rail-controls"><button data-rail="-1" aria-label="Ver equipos anteriores">←</button><button data-rail="1" aria-label="Ver siguientes equipos">→</button><button type="button" data-catalog-motion aria-label="Pausar efectos del catálogo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div></div></div>
+    <div class="catalog-filters" role="group" aria-label="Filtrar equipos"><button type="button" data-catalog-filter="todos" aria-pressed="true">Todos <small>14</small></button><button type="button" data-catalog-filter="consulta" aria-pressed="false">Consulta y diagnóstico <small>8</small></button><button type="button" data-catalog-filter="taller" aria-pressed="false">Taller óptico <small>4</small></button><button type="button" data-catalog-filter="accesorios" aria-pressed="false">Accesorios <small>2</small></button></div>
     <div class="equipment-rail" tabindex="0" aria-label="Catálogo de equipos; desliza para explorar">
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="rk-600" aria-label="Ver detalles del RK-600"><span class="product-category">01 / Refracción</span><div class="equipment-image"><img src="assets/products/cutouts/rk-600.webp" width="593" height="684" loading="lazy" alt="RK-600"></div><div class="equipment-name"><div><h3>RK–600</h3><p>Autorrefractómetro + Queratómetro</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="ark-7610" aria-label="Ver detalles del ARK-7610"><span class="product-category">02 / Refracción</span><div class="equipment-image"><img src="assets/products/cutouts/ark-7610.webp" width="686" height="860" loading="lazy" alt="ARK-7610"></div><div class="equipment-name"><div><h3>ARK–7610</h3><p>Autorrefractómetro + Queratómetro</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="lm-260" aria-label="Ver detalles del LM-260"><span class="product-category">03 / Medición óptica</span><div class="equipment-image"><img src="assets/products/cutouts/lm-260.webp" width="368" height="860" loading="lazy" alt="LM-260"></div><div class="equipment-name"><div><h3>LM–260</h3><p>Lensómetro digital</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="vc-235" aria-label="Ver detalles del VC-235"><span class="product-category">04 / Agudeza visual</span><div class="equipment-image"><img src="assets/products/cutouts/vc-235.webp" width="719" height="548" loading="lazy" alt="VC-235"></div><div class="equipment-name"><div><h3>VC–235</h3><p>Pantalla digital de optotipos</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="ls-4" aria-label="Ver detalles de la LS-4"><span class="product-category">05 / Biomicroscopía</span><div class="equipment-image"><img src="assets/products/cutouts/ls-4.webp" width="608" height="860" loading="lazy" alt="LS-4"></div><div class="equipment-name"><div><h3>LS–4</h3><p>Lámpara de hendidura</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="c-190a" aria-label="Ver detalles de la C-190A"><span class="product-category">06 / Unidades clínicas</span><div class="equipment-image"><img src="assets/products/cutouts/c-190a.webp" width="376" height="631" loading="lazy" alt="C-190A"></div><div class="equipment-name"><div><h3>C–190A</h3><p>Unidad de diagnóstico</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item"><button class="equipment-open" data-hero-featured data-product="cp-266" aria-label="Ver detalles de la caja de pruebas"><span class="product-category">07 / Diagnóstico</span><div class="equipment-image"><img src="assets/products/cutouts/cp-266.webp" width="708" height="829" loading="lazy" alt="Caja de pruebas de 266 lentillas"></div><div class="equipment-name"><div><h3>CP-266</h3><p>Caja de pruebas de 266 lentillas</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="rk-600" aria-label="Ver detalles del RK-600"><span class="product-category">01 / Refracción</span><div class="equipment-image"><img src="assets/products/cutouts/rk-600.webp" width="593" height="684" loading="lazy" alt="RK-600"></div><div class="equipment-name"><div><h3>RK-600</h3><p>Autorrefractómetro + Queratómetro</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="ark-7610" aria-label="Ver detalles del ARK-7610"><span class="product-category">02 / Refracción</span><div class="equipment-image"><img src="assets/products/cutouts/ark-7610.webp" width="686" height="860" loading="lazy" alt="ARK-7610"></div><div class="equipment-name"><div><h3>ARK-7610</h3><p>Autorrefractómetro + Queratómetro</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="lm-260" aria-label="Ver detalles del LM-260"><span class="product-category">03 / Medición óptica</span><div class="equipment-image"><img src="assets/products/cutouts/lm-260.webp" width="368" height="860" loading="lazy" alt="LM-260"></div><div class="equipment-name"><div><h3>LM-260</h3><p>Lensómetro digital</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="vc-235" aria-label="Ver detalles del VC-235"><span class="product-category">04 / Agudeza visual</span><div class="equipment-image"><img src="assets/products/cutouts/vc-235.webp" width="719" height="548" loading="lazy" alt="VC-235"></div><div class="equipment-name"><div><h3>VC-235</h3><p>Pantalla digital de optotipos</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="ls-4" aria-label="Ver detalles de la LS-4"><span class="product-category">05 / Biomicroscopía</span><div class="equipment-image"><img src="assets/products/cutouts/ls-4.webp" width="608" height="860" loading="lazy" alt="LS-4"></div><div class="equipment-name"><div><h3>LS–4</h3><p>Lámpara de hendidura</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="c-190a" aria-label="Ver detalles de la C-190A"><span class="product-category">06 / Unidades clínicas</span><div class="equipment-image"><img src="assets/products/cutouts/c-190a.webp" width="376" height="631" loading="lazy" alt="C-190A"></div><div class="equipment-name"><div><h3>C-190A</h3><p>Unidad de diagnóstico</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta"><button class="equipment-open" data-hero-featured data-product="cp-266" aria-label="Ver detalles de la caja de pruebas"><span class="product-category">07 / Diagnóstico</span><div class="equipment-image"><img src="assets/products/cutouts/cp-266.webp" width="708" height="829" loading="lazy" alt="Caja de pruebas de 266 lentillas"></div><div class="equipment-name"><div><h3>CP-266</h3><p>Caja de pruebas de 266 lentillas</p></div><span aria-hidden="true">↗</span></div><span class="equipment-action">Explorar equipo</span></button></article>
+      <article class="equipment-item" data-group="consulta">
         <button type="button" class="equipment-open" data-product="yz30r" aria-label="Ver detalles de Tonómetro de aplanación YZ30R">
           <span class="product-category">08 / Diagnóstico</span>
           <div class="equipment-image"><img src="assets/products/yz30r.webp" width="390" height="792" loading="lazy" alt="Tonómetro de aplanación"></div>
@@ -787,7 +848,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="accesorios">
         <button type="button" class="equipment-open" data-product="pedestal-pantallas" aria-label="Ver detalles de Soporte de piso para pantallas">
           <span class="product-category">09 / Accesorios</span>
           <div class="equipment-image"><img src="assets/products/pedestal-pantallas.webp" width="449" height="924" loading="lazy" alt="Soporte de piso para pantallas"></div>
@@ -795,7 +856,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="taller">
         <button type="button" class="equipment-open" data-product="biseladora-semiautomatica" aria-label="Ver detalles de Biseladora semiautomática">
           <span class="product-category">10 / Taller óptico</span>
           <div class="equipment-image"><img src="assets/products/biseladora-semiautomatica.webp" width="681" height="593" loading="lazy" alt="Biseladora semiautomática"></div>
@@ -803,7 +864,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="taller">
         <button type="button" class="equipment-open" data-product="cp-6a" aria-label="Ver detalles de Biseladora manual (Rectificadora) CP-6A">
           <span class="product-category">11 / Taller óptico</span>
           <div class="equipment-image"><img src="assets/products/cp-6a.webp" width="634" height="536" loading="lazy" alt="Biseladora manual (Rectificadora)"></div>
@@ -811,7 +872,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="taller">
         <button type="button" class="equipment-open" data-product="perforador-patrones" aria-label="Ver detalles de Perforador de patrones">
           <span class="product-category">12 / Taller óptico</span>
           <div class="equipment-image"><img src="assets/products/perforador-patrones.webp" width="358" height="792" loading="lazy" alt="Perforador de patrones"></div>
@@ -819,7 +880,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="taller">
         <button type="button" class="equipment-open" data-product="centrador-lentes" aria-label="Ver detalles de Centrador de lentes oftálmicos">
           <span class="product-category">13 / Taller óptico</span>
           <div class="equipment-image"><img src="assets/products/centrador-lentes.webp" width="630" height="792" loading="lazy" alt="Centrador de lentes oftálmicos"></div>
@@ -827,7 +888,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <span class="equipment-action">Explorar equipo</span>
         </button>
       </article>
-      <article class="equipment-item">
+      <article class="equipment-item" data-group="accesorios">
         <button type="button" class="equipment-open" data-product="ts-2027" aria-label="Ver detalles de Maleta para monturas TS-2027">
           <span class="product-category">14 / Exhibición y transporte</span>
           <div class="equipment-image"><img src="assets/products/ts-2027.webp" width="517" height="792" loading="lazy" alt="Maleta para monturas"></div>
@@ -841,7 +902,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
       <div class="support-heading"><div><p class="eyebrow">02 / El respaldo tiene nombre</p><h2 id="people-title">TECNOLOGÍA CON<br><span>RESPALDO HUMANO.</span></h2></div><p>Garantía, conocimiento y orientación.<br>Personas que te acompañan.</p></div>
       <div class="support-tabs" role="tablist" aria-label="Nuestro acompañamiento">
         <button type="button" role="tab" id="support-tab-guarantee" aria-controls="support-guarantee" aria-selected="true" tabindex="0"><span>01 / Alex</span><strong>Respaldo</strong><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 20 16-16M4 4h16v16"/></svg></i></button>
-        <button type="button" role="tab" id="support-tab-training" aria-controls="support-training" aria-selected="false" tabindex="-1"><span>02 / Julieta + Laura</span><strong>Capaci&shy;tación</strong><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 20 16-16M4 4h16v16"/></svg></i></button>
+        <button type="button" role="tab" id="support-tab-training" aria-controls="support-training" aria-selected="false" tabindex="-1"><span>02 / Julieta + Laura</span><strong>Capacitación y diseño</strong><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 20 16-16M4 4h16v16"/></svg></i></button>
         <button type="button" role="tab" id="support-tab-backing" aria-controls="support-backing" aria-selected="false" tabindex="-1"><span>03 / Eli</span><strong>Acompaña&shy;miento</strong><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 20 16-16M4 4h16v16"/></svg></i></button>
       </div>
       <div class="support-stage">
@@ -858,12 +919,12 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
           <div class="support-copy"><p class="tiny-label">Eli / Acompañamiento</p><h3>TE ACOMPAÑAMOS<br><span>EN CADA PASO.</span></h3><p>Eli escucha lo que necesitas y te orienta para elegir el equipo que acompañe el crecimiento de tu óptica o consultorio.</p><a class="text-link" href="https://wa.me/593963223843" target="_blank" rel="noopener">Conversar con Eli <span aria-hidden="true">↗</span></a></div>
         </section>
       </div>
-      <div class="support-controls"><p>De persona a persona.</p><button type="button" data-support-toggle hidden aria-label="Pausar la presentación de nuestro equipo"><span aria-hidden="true">Ⅱ</span> Pausar presentación</button><p class="sr-only" role="status" id="support-status"></p></div>
+      <div class="support-controls"><p>De persona a persona.</p><button type="button" data-support-toggle hidden aria-label="Pausar la presentación de nuestro equipo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg> Pausar presentación</button><p class="sr-only" role="status" id="support-status"></p></div>
   </section>
   <section class="experience" id="experiencia" aria-labelledby="experience-title"><div class="experience-photo"><img src="assets/hero/versior-equipos-showroom-20260806.webp" width="1672" height="941" loading="lazy" alt="Equipos de salud visual presentados en un espacio óptico"></div><div class="experience-shade"></div><div class="experience-copy section-pad"><p class="eyebrow reveal">03 / Un espacio a la altura de tu visión</p><h2 id="experience-title" class="reveal">TU ESPACIO.<br><span>TU ESENCIA.</span></h2><div class="experience-bottom reveal"><p>La tecnología importa.<br>El lugar donde cobra vida, también.</p><div><p>Diseñamos espacios ópticos funcionales, cómodos y coherentes con tu marca. Construcción y remodelación, con acompañamiento profesional.</p><a class="round-link" href="https://wa.me/593990331482" target="_blank" rel="noopener"><span class="round-arrow" aria-hidden="true">↗</span> Hablemos de tu óptica</a></div></div></div></section>
   <section class="purpose tone-blue section-pad" id="proposito" aria-labelledby="purpose-title"><div class="chapter-label reveal"><span>04 / Nuestra razón para avanzar</span><span>Responsabilidad social</span></div><div class="purpose-layout"><div class="purpose-number reveal">2<span>%</span><div class="purpose-orbit" aria-hidden="true"></div></div><div class="purpose-copy reveal"><p class="tiny-label">De nuestras ventas. Para abrir oportunidades.</p><h2 id="purpose-title">HAY VISIONES<br>QUE MERECEN<br><em>UNA OPORTUNIDAD.</em></h2><p>Destinamos el <strong>2 % de nuestras ventas</strong> a realizar misiones y obras sociales en beneficio de personas de escasos recursos.</p><p class="purpose-closing">Porque avanzar también es ayudar a otros a ver un futuro mejor.</p></div></div>
     <div class="beliefs reveal">
-      <details class="belief" id="corporate-vision" data-corporate="vision" open>
+      <details class="belief" id="corporate-vision" data-corporate="vision">
         <summary>
           <span class="belief-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
           <span class="belief-title">Visión</span>
@@ -898,6 +959,32 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
     </div>
   </section>
   <section class="trust" id="marcas" aria-labelledby="trust-title"><div class="trust-heading section-pad"><p class="eyebrow reveal">Relaciones que nos inspiran a seguir</p><h2 id="trust-title" class="reveal">CONFIANZA CONSTRUIDA.<br><span>EQUIPO POR EQUIPO.</span></h2></div><div class="logo-marquee"><div class="logo-track"><div class="logo-set"><img src="assets/brands/ocularis.jpg" alt="Ocularis" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="Club de Leones" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="Óptica Novovisión" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="Biodimed" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="Ecuaamerican" width="250" height="110" loading="lazy"></div><div class="logo-set" aria-hidden="true"><img src="assets/brands/ocularis.jpg" alt="" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="" width="250" height="110" loading="lazy"></div></div></div><button type="button" class="brand-motion-toggle" data-brands-toggle hidden aria-pressed="false" aria-label="Pausar desplazamiento de marcas">Ⅱ</button></section>
+  <section class="testimonials tone-blue" id="testimonios" aria-labelledby="testimonials-title" hidden>
+    <div class="testimonials-scroll">
+      <div class="testimonials-stage">
+        <div class="testimonials-copy">
+          <h2 id="testimonials-title">LO QUE DICEN<br><span>QUIENES YA AVANZAN.</span></h2>
+          <p>Profesionales de la salud visual que trabajan con equipos VERSIOR, en sus propias palabras.</p>
+          <p class="testimonials-hint" aria-hidden="true">Sigue bajando</p>
+        </div>
+        <div class="testimonials-machine" aria-hidden="true">
+          <div class="story-visual">
+            <div class="story-devices"><img src="assets/products/cutouts/rk-600.webp" width="593" height="684" alt="" loading="lazy"></div>
+            <div class="story-beat" data-story-word="CONFIANZA" data-story-product="rk-600"></div>
+            <canvas class="formation-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials-videos">
+      <ul class="testimonial-list">
+        <!-- Para publicar un testimonio, agrega una línea como esta (la sección aparece sola cuando hay al menos una):
+        <li class="testimonial" data-youtube="ID_DEL_VIDEO" data-vertical><b>Nombre Apellido</b><span>Óptica · Ciudad</span></li>
+        o con un archivo propio: <li class="testimonial" data-mp4="assets/testimonios/video.mp4" data-poster="assets/testimonios/video.webp">...</li>
+        -->
+      </ul>
+    </div>
+  </section>
   <section class="social-showcase tone-blue section-pad" id="redes" aria-labelledby="social-title">
     <div class="chapter-label reveal"><span>05 / La conversación continúa</span><span>Comunidad VERSIOR</span></div>
     <div class="social-heading reveal"><h2 id="social-title">SÍGUENOS EN<br><span>REDES SOCIALES.</span></h2><p>Conoce nuestros equipos, novedades y el trabajo de las personas que están detrás de VERSIOR.</p></div>
@@ -968,7 +1055,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
     </div>
   </section>
   <section class="contact section-pad" id="contacto" aria-labelledby="contact-title"><div class="chapter-label reveal"><span>06 / Hagámoslo posible</span><span>De tu visión, al siguiente paso</span></div><div class="contact-heading reveal"><h2 id="contact-title">EL SIGUIENTE<br>PASO <span>ES TUYO.</span></h2><a class="contact-circle" href="https://wa.me/593963223843" target="_blank" rel="noopener" aria-label="Iniciar una conversación por WhatsApp"><span aria-hidden="true">↗</span></a></div>
-    <div class="contact-main reveal"><div><p class="contact-intro">Cuéntanos qué imaginas para tu práctica.<br>Vamos a construir el siguiente paso contigo.</p><a class="text-link light" href="https://wa.me/593963223843" target="_blank" rel="noopener">Conversar por WhatsApp <span aria-hidden="true">↗</span></a></div><form id="contact-form"><label for="client-name">¿Cómo te llamas?</label><input id="client-name" autocomplete="name" placeholder="Tu nombre" required maxlength="80"><label for="client-interest">¿En qué podemos ayudarte?</label><select id="client-interest"><option value="un equipo para mi práctica">Quiero cotizar un equipo</option><option value="diseñar o remodelar mi óptica">Diseño de mi óptica</option><option value="capacitación para mi equipo">Capacitación</option><option value="soporte posventa">Soporte posventa</option></select><label class="contact-permission"><input type="checkbox" name="privacy-consent" required><span>Acepto el uso de mis datos para responder mi solicitud, según la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label><button type="submit">Iniciar conversación <span aria-hidden="true">↗</span></button><p class="form-note">Se abrirá WhatsApp con tu mensaje. No se envía automáticamente.</p></form></div>
+    <div class="contact-main reveal"><div><p class="contact-intro">Cuéntanos qué imaginas para tu práctica.<br>Vamos a construir el siguiente paso contigo.</p><a class="text-link light" href="https://wa.me/593963223843" target="_blank" rel="noopener">Conversar por WhatsApp <span aria-hidden="true">↗</span></a></div><form id="contact-form"><label for="client-name">¿Cómo te llamas?</label><input id="client-name" autocomplete="name" placeholder="Tu nombre" required maxlength="80"><label for="client-interest">¿En qué podemos ayudarte?</label><select id="client-interest"><option value="un equipo para mi práctica">Quiero cotizar un equipo</option><option value="diseñar o remodelar mi óptica">Diseño de mi óptica</option><option value="capacitación para mi equipo">Capacitación</option><option value="soporte posventa">Soporte posventa</option></select><label class="contact-permission"><input type="checkbox" name="privacy-consent" required><span>Acepto el uso de mis datos para responder mi solicitud, según la <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label><button type="submit">Iniciar conversación <span aria-hidden="true">↗</span></button><p class="form-note">Se abrirá WhatsApp con tu mensaje. No se envía automáticamente.</p><p class="form-status" id="form-status" role="status" hidden></p></form></div>
     <div class="locations reveal"><a href="https://maps.app.goo.gl/UcRxmVZbiHxDkvoH8" target="_blank" rel="noopener"><span class="tiny-label"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>01 / Quito · Principal</span><h3>ESTAMOS CERCA.</h3><p>Calle Giovani Calles y Palermo,<br>urbanización UTE · Pichincha, Quito</p><span class="map-hint">Da clic para ir <i aria-hidden="true">↗</i></span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Morl%C3%A1n%20y%20De%20los%20%C3%81lamos%2C%20barrio%20Damer%20II%2C%20Quito%2C%20Ecuador" target="_blank" rel="noopener"><span class="tiny-label"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>02 / La Luz · Quito</span><h3>ENCUÉNTRANOS.</h3><p>El Morlán y De los Álamos,<br>barrio Damer II · Quito</p><span class="map-hint">Da clic para ir <i aria-hidden="true">↗</i></span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Mariscal%20Sucre%20y%20Benjam%C3%ADn%20Ochoa%2C%20Bibli%C3%A1n%2C%20Ca%C3%B1ar%2C%20Ecuador" target="_blank" rel="noopener"><span class="tiny-label"><svg class="location-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>03 / Biblián · Cañar</span><h3>SIGAMOS EN CONTACTO.</h3><p>Av. Mariscal Sucre y Benjamín Ochoa,<br>esquina · Biblián</p><span class="map-hint">Da clic para ir <i aria-hidden="true">↗</i></span></a></div>
     <div class="social-share reveal"><div><p class="eyebrow">VERSIOR IMPORT’S</p><h3>COMPARTE LA VISIÓN.</h3><a class="footer-network-link" href="#redes">Ver nuestras redes sociales <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 20 16-16M4 4h16v16"/></svg></a></div><div class="qr-share"><img src="assets/brand/versior-qr-share.png" width="160" height="160" loading="lazy" alt="Código QR para compartir la página de VERSIOR"><p>Las buenas ideas<br>se comparten.<span>Escanea el código y comparte<br>nuestra página.</span></p></div></div>
     <div class="footer-privacy"><a href="privacidad.html">Política de Privacidad</a><button type="button" data-cookie-preferences>Preferencias de cookies</button></div><footer><span>© <span id="year">2026</span> VERSIOR IMPORT’S</span><span>Tecnología. Personas. Propósito.</span><a href="#inicio">Volver al inicio ↑</a></footer>
@@ -994,5 +1081,5 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 <section id="cookie-banner" class="consent-banner" role="dialog" aria-modal="false" aria-label="Preferencias de cookies" hidden><div><h2>Tu privacidad importa</h2><p>Usamos cookies de medición para conocer el rendimiento del sitio y mejorar nuestras campañas. Puedes aceptar la medición o continuar solo con las funciones esenciales.</p><a href="privacidad.html">Ver Política de Privacidad</a></div><div class="consent-actions"><button type="button" data-cookie-choice="essential">Solo esenciales</button><button type="button" data-cookie-choice="accepted">Aceptar medición</button></div></section>
 <noscript><style>.reveal{opacity:1;transform:none}.support-panel[hidden]{display:grid}.support-tabs,.support-controls{display:none}.person-portrait{background-image:var(--portrait);background-size:var(--portrait-size);background-position:var(--portrait-position);background-repeat:no-repeat}</style></noscript>
 
-<script src="versior-app-20261201b.js" defer></script>
+<script src="versior-app-20261216.js" defer></script>
 </body></html>
