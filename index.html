@@ -742,19 +742,15 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 @media (min-width:900px){button.chat-launcher{width:auto;border-radius:999px;padding:0 20px 0 14px;display:flex;align-items:center;gap:10px}button.chat-launcher>span{display:inline;font-size:14px;font-weight:700;white-space:nowrap}button.chat-launcher svg{width:26px;height:26px;flex:none}}
 @media (max-width:767px){.hero-bottom-center{display:block}.hero-bottom>span:first-child{display:none}.hero-cta{font-size:14px}.eyebrow,.tiny-label,.chapter-label span,.support-tabs span,.swipe-hint,.support-controls p,.support-controls button,.experience .round-link,.hero-bottom span,.scroll-indicator,.catalog-download small,.contact footer,.contact footer a,.contact footer span{font-size:12px!important}}
 .testimonials{position:relative;background:#065581;color:#FDFDFD}
-.testimonials-scroll{height:240svh}
-.testimonials-stage{position:sticky;top:var(--header);height:calc(100svh - var(--header));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:40px;padding:0 var(--gutter);overflow:hidden}
+.testimonials-stage{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:48px;padding:100px var(--gutter) 56px}
 .testimonials-copy h2{font-family:Barlow,sans-serif;font-weight:800;font-size:clamp(28px,3.3vw,52px);line-height:1;text-wrap:balance;letter-spacing:-.02em;margin:0 0 24px}
 .testimonials-copy h2 span{color:#1FB4FA}
 .testimonials-copy p{max-width:40ch;font-size:17px;line-height:1.6;color:rgb(253 253 253 / .86)}
-.testimonials-hint{margin-top:28px;font-size:13px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:opacity .4s ease}
-.testimonials.is-built .testimonials-hint{opacity:0}
-.testimonials-machine{position:relative;height:min(78%,640px)}
-#testimonios .story-visual{position:absolute;inset:0;width:100%;height:100%;perspective:none}
-#testimonios .formation-canvas{display:block!important;position:absolute;inset:0;width:100%;height:100%;opacity:1;visibility:visible}
-#testimonios .story-devices{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s ease}
-#testimonios .story-devices img{max-width:84%;max-height:85%;width:auto;height:auto;filter:drop-shadow(0 9px 16px rgb(0 0 0 / .2))}
-#testimonios .has-formation .story-devices,#testimonios .story-beat{opacity:0}
+.testimonials-machine{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:540/538}
+.assembly-video{display:block;width:100%;height:100%;object-fit:contain}
+.assembly-toggle{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgb(253 253 253 / .45);border-radius:50%;background:rgb(4 30 50 / .55);color:#FDFDFD;cursor:pointer}
+.assembly-toggle svg{width:16px;height:16px}
+.assembly-toggle:focus-visible{outline:3px solid #1FB4FA;outline-offset:3px}
 .testimonials-videos{padding:20px var(--gutter) 100px}
 .testimonial-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;align-items:start}
 .testimonial{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
@@ -769,9 +765,7 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 .testimonial-play svg{width:26px;height:26px;margin-left:4px}
 .testimonial b{display:block;margin-top:16px;font-size:17px}
 .testimonial span{display:block;font-size:14px;color:rgb(253 253 253 / .8)}
-@media (max-width:767px){.testimonials-scroll{height:220svh}.testimonials-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:8px;padding-top:28px}.testimonials-copy p{font-size:15px}.testimonials-hint{display:none}.testimonials-machine{height:100%;max-height:none}}
-.motion-gentle .testimonials-scroll{height:auto}.motion-gentle .testimonials-stage{position:relative;top:auto;height:auto;min-height:70svh;padding-block:70px}
-.motion-gentle .testimonials-machine{height:52svh}
+@media (max-width:767px){.testimonials-stage{grid-template-columns:1fr;gap:28px;padding-top:64px}.testimonials-copy p{font-size:15px}.testimonials-machine{width:min(100%,380px)}}
 @media (min-width:1100px){.locations{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:768px) and (max-width:1099px){.locations{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -962,22 +956,17 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
   </section>
   <section class="trust" id="marcas" aria-labelledby="trust-title"><div class="trust-heading section-pad"><p class="eyebrow reveal">Relaciones que nos inspiran a seguir</p><h2 id="trust-title" class="reveal">CONFIANZA CONSTRUIDA.<br><span>EQUIPO POR EQUIPO.</span></h2></div><div class="logo-marquee"><div class="logo-track"><div class="logo-set"><img src="assets/brands/ocularis.jpg" alt="Ocularis" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="Club de Leones" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="Óptica Novovisión" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="Biodimed" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="Ecuaamerican" width="250" height="110" loading="lazy"></div><div class="logo-set" aria-hidden="true"><img src="assets/brands/ocularis.jpg" alt="" width="250" height="110" loading="lazy"><img src="assets/brands/club-de-leones.jpg" alt="" width="150" height="150" loading="lazy"><img src="assets/brands/optica-novovision.png" alt="" width="250" height="100" loading="lazy"><img src="assets/brands/biodimed.jpg" alt="" width="200" height="150" loading="lazy"><img class="logo-ecuaamerican" src="assets/brands/ecuaamerican.jpg" alt="" width="250" height="110" loading="lazy"></div></div></div><button type="button" class="brand-motion-toggle" data-brands-toggle hidden aria-pressed="false" aria-label="Pausar desplazamiento de marcas">Ⅱ</button></section>
   <section class="testimonials tone-blue" id="testimonios" aria-labelledby="testimonials-title" hidden>
-    <div class="testimonials-scroll">
-      <div class="testimonials-stage">
+    <div class="testimonials-stage">
         <div class="testimonials-copy">
-          <h2 id="testimonials-title">ASÍ COMO SE CONSTRUYE DE FORMA COMPLEJA UN EQUIPO NUESTRO, <span>ASÍ CONSTRUIMOS NUESTROS LAZOS CON NUESTROS CLIENTES.</span></h2>
+          <h2 id="testimonials-title">ASÍ COMO SE CONSTRUYE DE FORMA COMPLEJA UN EQUIPO NUESTRO, <span>ASÍ CONSTRUIMOS LOS LAZOS CON NUESTROS CLIENTES.</span></h2>
           <p>Profesionales de la salud visual que trabajan con equipos VERSIOR, en sus propias palabras.</p>
-          <p class="testimonials-hint" aria-hidden="true">Sigue bajando</p>
         </div>
-        <div class="testimonials-machine" aria-hidden="true">
-          <div class="story-visual">
-            <div class="story-devices"><img src="assets/products/cutouts/rk-600.webp" width="593" height="684" alt="" loading="lazy"></div>
-            <div class="story-beat" data-story-word="CONFIANZA" data-story-product="rk-600"></div>
-            <canvas class="formation-canvas"></canvas>
-          </div>
+        <div class="testimonials-machine">
+          <video class="assembly-video" muted loop playsinline preload="metadata" poster="assets/testimonios/rk-600-armado-final.webp" data-safari="assets/testimonios/rk-600-armado-safari.webp" aria-label="Animación: el autorrefractómetro RK-600 se arma pieza por pieza"><source src="assets/testimonios/rk-600-armado.webm" type="video/webm"></video>
+          <button type="button" class="assembly-toggle" aria-pressed="false" aria-label="Pausar animación"></button>
         </div>
       </div>
-    </div>
+    
     <div class="testimonials-videos">
       <ul class="testimonial-list">
         <li class="testimonial" data-mp4="assets/testimonios/joyce-joyvision.mp4" data-poster="assets/testimonios/joyce-joyvision.webp" data-vertical><b>Joyce</b><span>Optómetra · Óptica Joyvision, Latacunga</span></li>

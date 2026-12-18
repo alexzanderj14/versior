@@ -1080,29 +1080,30 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
     }else return;
     item.prepend(media);
   });
-  section.addEventListener('play',event=>{section.querySelectorAll('video').forEach(video=>{if(video!==event.target)video.pause();});},true);
-  const track=section.querySelector('.testimonials-scroll'),machine=section.querySelector('.testimonials-machine');
+  // Only one testimonial plays at a time; the assembly loop is muted and unaffected.
+  section.addEventListener('play',event=>{
+    if(!event.target.closest('.testimonial'))return;
+    section.querySelectorAll('.testimonial video').forEach(video=>{if(video!==event.target)video.pause();});
+  },true);
+  section.classList.add('is-built');
+  // The RK-600 assembles itself in a muted loop; it waits for a click when the device asks for reduced motion.
+  const loop=section.querySelector('.assembly-video'),toggle=section.querySelector('.assembly-toggle');
+  if(!loop||!toggle)return;
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let controller=null,frame=0,inView=false;
-  function progress(){
-    if(preference.matches)return 1;
-    const box=track.getBoundingClientRect(),run=box.height-innerHeight;
-    // Finish building at 80% of the pinned run so the finished machine holds for a moment.
-    return run>0?Math.max(0,Math.min(1,-box.top/(run*.8))):1;
+  let stopped=preference.matches,inView=false;
+  // WebKit (Safari and every iOS browser) drops VP9 alpha and would paint a black box: it gets the animated WebP.
+  const ua=navigator.userAgent,webkitOnly=/iPhone|iPad|iPod/.test(ua)||(/AppleWebKit/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua));
+  let media=loop,current='';
+  if(webkitOnly){const img=new Image();img.className='assembly-video';img.alt=loop.getAttribute('aria-label');loop.replaceWith(img);media=img;}
+  function sync(){
+    if(media===loop){if(!stopped&&inView)loop.play().catch(()=>{});else loop.pause();}
+    else{const want=stopped?loop.getAttribute('poster'):loop.dataset.safari;if(want!==current){media.src=want;current=want;}}
+    toggle.innerHTML=stopped?PLAY_ICON:PAUSE_ICON;
+    toggle.setAttribute('aria-pressed',String(stopped));
+    toggle.setAttribute('aria-label',stopped?'Reproducir animación':'Pausar animación');
   }
-  function paint(){
-    frame=0;const value=progress();
-    if(controller&&controller.isReady?.())controller.render(0,value*.82);
-    section.classList.toggle('is-built',value>=.999);
-  }
-  function request(){if(!frame)frame=requestAnimationFrame(paint);}
-  try{controller=window.createVersiorNetworkFormation(machine,{product:'rk-600',wordColor:'#FDFDFD',onReady:request});}
-  catch(error){controller=null;}
-  if(typeof IntersectionObserver==='function'){
-    new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;controller?.setMode?.(inView);if(inView)request();},{rootMargin:'200px 0px'}).observe(section);
-  }else{inView=true;controller?.setMode?.(true);}
-  addEventListener('scroll',()=>{if(inView)request();},{passive:true});
-  addEventListener('resize',request,{passive:true});
-  preference.addEventListener?.('change',request);
-  request();
+  toggle.addEventListener('click',()=>{stopped=!stopped;sync();});
+  if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync();},{threshold:.2}).observe(media);
+  else inView=true;
+  sync();
 })();
