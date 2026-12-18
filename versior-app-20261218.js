@@ -1080,6 +1080,7 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
     }else return;
     item.prepend(media);
   });
+  section.addEventListener('play',event=>{section.querySelectorAll('video').forEach(video=>{if(video!==event.target)video.pause();});},true);
   const track=section.querySelector('.testimonials-scroll'),machine=section.querySelector('.testimonials-machine');
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
   let controller=null,frame=0,inView=false;
