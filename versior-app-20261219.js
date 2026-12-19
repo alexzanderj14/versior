@@ -105,7 +105,7 @@ rail.querySelectorAll('.equipment-item').forEach(item=>{
   quote.innerHTML='Cotizar <span aria-hidden="true">↗</span>';
   item.append(quote);
 });
-function railState(){railButtons[0].disabled=rail.scrollLeft<8;railButtons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;}
+function railState(){const atStart=rail.scrollLeft<8,atEnd=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;railButtons.forEach(button=>{button.disabled=button.dataset.rail==='-1'?atStart:atEnd;});}
 rail.addEventListener('scroll',railState,{passive:true});addEventListener('resize',railState);railState();
 
 const products = {
@@ -296,7 +296,7 @@ const heroSlides = productButtons.map((button, index) => {
 
 let heroIndex = 0;
 let heroInView = false;
-let heroPlaying = !motion.matches;
+let heroPlaying = true; // Siempre avanza solo; el botón de pausa sigue disponible.
 let heroTimer;
 const slideDuration = 6200;
 
