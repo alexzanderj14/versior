@@ -4,9 +4,14 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: infinityfree
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -18,18 +23,44 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Sincronizar con InfinityFree (FTPS)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ftpupload.net
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          # Esta es la ruta exacta de tu dominio que vimos en tu File Manager
-          server-dir: versiorimports.is-best.net/htdocs/
-          protocol: ftps
-          security: strict
-          port: 21
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # InfinityFree corta las conexiones largas. lftp sube archivo por archivo y, si se corta,
+      # el siguiente intento salta lo que ya llego completo (mismo tamano) en vez de empezar de cero.
+      # No borra nada del servidor: los archivos viejos quedan sin uso pero no rompen la pagina.
+      - name: Sincronizar con InfinityFree (FTPS, con reintentos)
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          cat > /tmp/conexion.lftp <<'EOF'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set net:timeout 30
+          set net:max-retries 4
+          set net:reconnect-interval-base 15
+          set cmd:fail-exit true
+          EOF
+          echo "open --env-password -u \"$FTP_USERNAME\" ftpupload.net" >> /tmp/conexion.lftp
+          cat >> /tmp/conexion.lftp <<'EOF'
+          mirror -R --ignore-time --no-perms --parallel=1 --verbose --exclude-glob .git* --exclude ^\.git/ --exclude ^\.github/ --exclude ^\.impeccable/ --exclude-glob *.html ./ versiorimports.is-best.net/htdocs
+          cd versiorimports.is-best.net/htdocs
+          mput *.js *.css .htaccess robots.txt sitemap.xml privacidad.html
+          put index.html
+          bye
+          EOF
+          # 1) mirror: archivos nuevos o con otro tamano (videos, imagenes, PDF...).
+          # 2) mput: codigo y estilos siempre, porque un cambio puede no alterar el tamano.
+          # 3) index.html al final, para que nunca apunte a archivos que aun no subieron.
+          for intento in 1 2 3 4 5 6 7 8 9 10; do
+            echo "== Intento $intento =="
+            if lftp -f /tmp/conexion.lftp; then
+              echo "Publicado en el intento $intento"
+              exit 0
+            fi
+            echo "Se corto la conexion; reintento en 30 s"
+            sleep 30
+          done
+          exit 1
