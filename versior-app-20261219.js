@@ -1089,8 +1089,7 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
   // The RK-600 assembles itself in a muted loop; it waits for a click when the device asks for reduced motion.
   const loop=section.querySelector('.assembly-video'),toggle=section.querySelector('.assembly-toggle');
   if(!loop||!toggle)return;
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let stopped=preference.matches,inView=false;
+  let stopped=false,inView=false; // Siempre en bucle; el botón permite pausarlo.
   // WebKit (Safari and every iOS browser) drops VP9 alpha and would paint a black box: it gets the animated WebP.
   const ua=navigator.userAgent,webkitOnly=/iPhone|iPad|iPod/.test(ua)||(/AppleWebKit/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua));
   let media=loop,current='';
