@@ -103,10 +103,34 @@ rail.querySelectorAll('.equipment-item').forEach(item=>{
   quote.href='https://wa.me/593963223843?text='+encodeURIComponent('Hola VERSIOR, me gustaría cotizar '+type.toLowerCase()+' ('+name+'). ¿Me pueden ayudar con disponibilidad y condiciones?');
   quote.setAttribute('aria-label','Cotizar '+name+' por WhatsApp');
   quote.innerHTML='Cotizar <span aria-hidden="true">↗</span>';
-  item.append(quote);
+  const links=document.createElement('div');links.className='equipment-links';links.append(quote);
+  // Guía en PDF para el especialista: basta con poner data-apoyo="apoyo/archivo.pdf" en el equipo.
+  if(item.dataset.apoyo){const guide=document.createElement('a');guide.className='equipment-quote equipment-guide';guide.href=item.dataset.apoyo;guide.setAttribute('download','Apoyo para consultas - '+name.replace(/–/g,'-')+' - VERSIOR.pdf');guide.setAttribute('aria-label','Descargar apoyo para consultas de '+name+' (PDF)');guide.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Descargar apoyo para consultas';links.append(guide);}
+  item.append(links);
 });
 function railState(){const atStart=rail.scrollLeft<8,atEnd=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;railButtons.forEach(button=>{button.disabled=button.dataset.rail==='-1'?atStart:atEnd;});}
-rail.addEventListener('scroll',railState,{passive:true});addEventListener('resize',railState);railState();
+rail.addEventListener('scroll',railState,{passive:true});
+// Con el mouse: clic y arrastrar mueve el catalogo a los lados (en celular ya se desliza con el dedo).
+let railDrag=null,railDragged=false;
+rail.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;railDrag={x:event.clientX,left:rail.scrollLeft};railDragged=false;});
+addEventListener('pointermove',event=>{
+  if(!railDrag)return;
+  const dx=event.clientX-railDrag.x;
+  if(!railDragged&&Math.abs(dx)>6){railDragged=true;rail.classList.add('is-dragging');}
+  if(railDragged)rail.scrollLeft=railDrag.left-dx;
+});
+addEventListener('pointerup',()=>{
+  if(!railDrag)return;
+  railDrag=null;
+  if(!railDragged)return;
+  rail.classList.remove('is-dragging');
+  // Acomoda la tarjeta mas cercana y evita que el clic final abra un equipo.
+  const step=rail.querySelector('.equipment-item').getBoundingClientRect().width+parseFloat(getComputedStyle(rail).gap);
+  rail.scrollTo({left:Math.round(rail.scrollLeft/step)*step,behavior:motion.matches?'auto':'smooth'});
+  setTimeout(()=>{railDragged=false;},0);
+});
+rail.addEventListener('click',event=>{if(railDragged){event.preventDefault();event.stopPropagation();}},true);
+rail.addEventListener('dragstart',event=>event.preventDefault());addEventListener('resize',railState);railState();
 
 const products = {
   "rk-600": {
