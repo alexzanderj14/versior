@@ -748,11 +748,8 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 .testimonials-copy p{max-width:40ch;font-size:17px;line-height:1.6;color:rgb(253 253 253 / .86)}
 .testimonials-machine{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:540/538}
 .assembly-video{display:block;width:100%;height:100%;object-fit:contain}
-.assembly-toggle{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgb(253 253 253 / .45);border-radius:50%;background:rgb(4 30 50 / .55);color:#FDFDFD;cursor:pointer}
-.assembly-toggle svg{width:16px;height:16px}
-.assembly-toggle:focus-visible{outline:3px solid #1FB4FA;outline-offset:3px}
 .testimonials-videos{padding:20px var(--gutter) 100px}
-.testimonial-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;align-items:start}
+.testimonial-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;align-items:start}@media (min-width:1100px){.testimonial-list{grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:32px 40px}}
 .testimonial{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .testimonials.is-built .testimonial,.motion-gentle .testimonial{opacity:1;transform:none}
 .testimonial:nth-child(2){transition-delay:.12s}.testimonial:nth-child(3){transition-delay:.24s}
@@ -803,18 +800,6 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
         <div class="hero-model">
           <span class="model-cross" aria-hidden="true">+</span>
           <div><b id="hero-model-name">RK-600</b><span id="hero-model-type">Autorrefractómetro y queratómetro</span></div>
-        </div>
-        <div class="hero-carousel-controls" hidden>
-          <button type="button" data-hero-step="-1" aria-label="Equipo anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-          </button>
-          <button type="button" data-hero-toggle aria-label="Pausar el carrusel">
-            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
-            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
-          </button>
-          <button type="button" data-hero-step="1" aria-label="Siguiente equipo">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </button>
         </div>
         <p class="sr-only" id="hero-carousel-status" role="status"></p>
       </div>
@@ -966,16 +951,17 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
         </div>
         <div class="testimonials-machine">
           <video class="assembly-video" muted loop playsinline preload="metadata" poster="assets/testimonios/rk-600-armado-final.webp" data-safari="assets/testimonios/rk-600-armado-safari.webp" aria-label="Animación: el autorrefractómetro RK-600 se arma pieza por pieza"><source src="assets/testimonios/rk-600-armado.webm" type="video/webm"></video>
-          <button type="button" class="assembly-toggle" aria-pressed="false" aria-label="Pausar animación"></button>
         </div>
       </div>
     
     <div class="testimonials-videos">
       <ul class="testimonial-list">
         <li class="testimonial" data-mp4="assets/testimonios/joyce-joyvision.mp4" data-poster="assets/testimonios/joyce-joyvision.webp" data-vertical><b>Joyce</b><span>Optómetra · Óptica Joyvision, Latacunga</span></li>
-        <li class="testimonial" data-mp4="assets/testimonios/katherine-valarezo.mp4" data-poster="assets/testimonios/katherine-valarezo.webp" data-vertical><b>Katherine Valarezo</b><span>Sur de Quito</span></li>
+        <li class="testimonial" data-mp4="assets/testimonios/katherine-valarezo.mp4" data-poster="assets/testimonios/katherine-valarezo.webp" data-vertical><b>Lic. Leonel</b><span>Sur de Quito</span></li>
         <li class="testimonial" data-mp4="assets/testimonios/dr-celso.mp4" data-poster="assets/testimonios/dr-celso.webp" data-vertical><b>Dr. Celso</b><span>Lámpara de hendidura y tonómetro</span></li>
         <li class="testimonial" data-mp4="assets/testimonios/autorrefractometro.mp4" data-poster="assets/testimonios/autorrefractometro.webp" data-vertical><b>Testimonio en consultorio</b><span>Autorrefractómetro</span></li>
+        <li class="testimonial" data-mp4="assets/testimonios/clinica-ocularis.mp4" data-poster="assets/testimonios/clinica-ocularis.webp" data-vertical><b>Clínica Ocularis</b><span>Entrega del RK-600 · Sector La Carolina</span></li>
+        <li class="testimonial" data-mp4="assets/testimonios/optica-milenials.mp4" data-poster="assets/testimonios/optica-milenials.webp" data-vertical><b>Óptica Milenials</b><span>Cuenca</span></li>
         <!-- Para publicar un testimonio, agrega una línea como esta (la sección aparece sola cuando hay al menos una):
         <li class="testimonial" data-youtube="ID_DEL_VIDEO" data-vertical><b>Nombre Apellido</b><span>Óptica · Ciudad</span></li>
         o con un archivo propio: <li class="testimonial" data-mp4="assets/testimonios/video.mp4" data-poster="assets/testimonios/video.webp">...</li>
@@ -1079,5 +1065,5 @@ footer, .footer-privacy a, .footer-privacy button { font-size: 12px; line-height
 <section id="cookie-banner" class="consent-banner" role="dialog" aria-modal="false" aria-label="Preferencias de cookies" hidden><div><h2>Tu privacidad importa</h2><p>Usamos cookies de medición para conocer el rendimiento del sitio y mejorar nuestras campañas. Puedes aceptar la medición o continuar solo con las funciones esenciales.</p><a href="privacidad.html">Ver Política de Privacidad</a></div><div class="consent-actions"><button type="button" data-cookie-choice="essential">Solo esenciales</button><button type="button" data-cookie-choice="accepted">Aceptar medición</button></div></section>
 <noscript><style>.reveal{opacity:1;transform:none}.support-panel[hidden]{display:grid}.support-tabs,.support-controls{display:none}.person-portrait{background-image:var(--portrait);background-size:var(--portrait-size);background-position:var(--portrait-position);background-repeat:no-repeat}</style></noscript>
 
-<script src="versior-app-20261219.js?v=2" defer></script>
+<script src="versior-app-20261219.js?v=3" defer></script>
 </body></html>

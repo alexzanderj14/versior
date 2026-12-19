@@ -273,8 +273,6 @@ const products = {
 const hero = document.querySelector('.hero');
 const heroDevices = hero.querySelector('.hero-devices');
 const heroBackdrops = [...hero.querySelectorAll('.hero-backdrop')];
-const heroControls = hero.querySelector('.hero-carousel-controls');
-const heroToggle = heroControls.querySelector('[data-hero-toggle]');
 const heroName = hero.querySelector('#hero-model-name');
 const heroType = hero.querySelector('#hero-model-type');
 const heroStatus = hero.querySelector('#hero-carousel-status');
@@ -296,7 +294,7 @@ const heroSlides = productButtons.map((button, index) => {
 
 let heroIndex = 0;
 let heroInView = false;
-let heroPlaying = true; // Siempre avanza solo; el botón de pausa sigue disponible.
+let heroPlaying = true; // Siempre avanza solo, sin botones.
 let heroTimer;
 const slideDuration = 6200;
 
@@ -326,21 +324,7 @@ function selectHeroSlide(index, announce = false) {
   scheduleHeroAdvance();
 }
 
-function updateHeroControls() {
-  heroToggle.classList.toggle('is-paused', !heroPlaying);
-  heroToggle.setAttribute('aria-label', heroPlaying ? 'Pausar el carrusel' : 'Reproducir el carrusel');
-  scheduleHeroAdvance();
-}
-
-heroControls.querySelectorAll('[data-hero-step]').forEach(button => {
-  button.addEventListener('click', () => selectHeroSlide(heroIndex + Number(button.dataset.heroStep), true));
-});
-heroToggle.addEventListener('click', () => {
-  heroPlaying = !heroPlaying;
-  updateHeroControls();
-});
-heroControls.hidden = false;
-updateHeroControls();
+scheduleHeroAdvance();
 document.addEventListener('visibilitychange', scheduleHeroAdvance);
 
 // Shared scrolling behaviour remains after the story section is removed.
@@ -389,9 +373,7 @@ function scheduleScroll() {
 
 addEventListener('scroll', scheduleScroll, { passive: true });
 addEventListener('resize', scheduleScroll, { passive: true });
-motion.addEventListener('change', () => {
-  updateHeroControls();
-});
+motion.addEventListener('change', scheduleHeroAdvance);
 scheduleScroll();
 
 function addPointerTilt(hitArea, styleTarget, xProperty, yProperty, range) {
@@ -1086,23 +1068,15 @@ window.createVersiorNetworkFormation = function createVersiorNetworkFormation(ro
     section.querySelectorAll('.testimonial video').forEach(video=>{if(video!==event.target)video.pause();});
   },true);
   section.classList.add('is-built');
-  // The RK-600 assembles itself in a muted loop; it waits for a click when the device asks for reduced motion.
-  const loop=section.querySelector('.assembly-video'),toggle=section.querySelector('.assembly-toggle');
-  if(!loop||!toggle)return;
-  let stopped=false,inView=false; // Siempre en bucle; el botón permite pausarlo.
+  // The RK-600 assembles itself in an endless muted loop; it only pauses while off screen to save battery.
+  const loop=section.querySelector('.assembly-video');
+  if(!loop)return;
+  let inView=false;
   // WebKit (Safari and every iOS browser) drops VP9 alpha and would paint a black box: it gets the animated WebP.
   const ua=navigator.userAgent,webkitOnly=/iPhone|iPad|iPod/.test(ua)||(/AppleWebKit/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua));
-  let media=loop,current='';
-  if(webkitOnly){const img=new Image();img.className='assembly-video';img.alt=loop.getAttribute('aria-label');loop.replaceWith(img);media=img;}
-  function sync(){
-    if(media===loop){if(!stopped&&inView)loop.play().catch(()=>{});else loop.pause();}
-    else{const want=stopped?loop.getAttribute('poster'):loop.dataset.safari;if(want!==current){media.src=want;current=want;}}
-    toggle.innerHTML=stopped?PLAY_ICON:PAUSE_ICON;
-    toggle.setAttribute('aria-pressed',String(stopped));
-    toggle.setAttribute('aria-label',stopped?'Reproducir animación':'Pausar animación');
-  }
-  toggle.addEventListener('click',()=>{stopped=!stopped;sync();});
-  if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync();},{threshold:.2}).observe(media);
+  if(webkitOnly){const img=new Image();img.className='assembly-video';img.alt=loop.getAttribute('aria-label');img.src=loop.dataset.safari;loop.replaceWith(img);return;}
+  function sync(){if(inView)loop.play().catch(()=>{});else loop.pause();}
+  if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;sync();},{threshold:.2}).observe(loop);
   else inView=true;
   sync();
 })();
